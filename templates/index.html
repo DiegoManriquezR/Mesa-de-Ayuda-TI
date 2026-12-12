@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mesa de Ayuda TI</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">SISTEMA DE SOPORTE</p>
+      <h1>Mesa de Ayuda TI</h1>
+      <p class="subheading">Registro y seguimiento de incidentes tecnológicos</p>
+    </div>
+    <button class="primary" id="openModal">+ Nuevo ticket</button>
+  </header>
+
+  <main class="container">
+    <section class="stats" aria-label="Resumen de tickets">
+      <article class="stat"><span>Total</span><strong id="total">0</strong></article>
+      <article class="stat"><span>Abiertos</span><strong id="open">0</strong></article>
+      <article class="stat"><span>En progreso</span><strong id="progress">0</strong></article>
+      <article class="stat"><span>Resueltos</span><strong id="resolved">0</strong></article>
+      <article class="stat"><span>Críticos pendientes</span><strong id="critical">0</strong></article>
+    </section>
+
+    <section class="panel">
+      <div class="toolbar">
+        <div>
+          <h2>Tickets registrados</h2>
+          <p class="muted">Busca, filtra y actualiza solicitudes de soporte.</p>
+        </div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Buscar ticket...">
+          <select id="statusFilter">
+            <option value="">Todos los estados</option>
+            <option>Abierto</option><option>En progreso</option><option>En espera</option><option>Resuelto</option><option>Cerrado</option>
+          </select>
+          <select id="priorityFilter">
+            <option value="">Todas las prioridades</option>
+            <option>Baja</option><option>Media</option><option>Alta</option><option>Crítica</option>
+          </select>
+        </div>
+      </div>
+      <div id="message" class="message" role="status"></div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>ID</th><th>Solicitud</th><th>Solicitante</th><th>Categoría</th><th>Prioridad</th><th>Estado</th><th>Técnico</th><th>Acción</th></tr></thead>
+          <tbody id="ticketsBody"><tr><td colspan="8" class="empty">Cargando tickets...</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+    <p class="footer-note">Proyecto educativo · Flask + SQLAlchemy + SQLite/PostgreSQL</p>
+  </main>
+
+  <dialog id="ticketDialog">
+    <form id="ticketForm">
+      <div class="dialog-head"><div><p class="eyebrow">NUEVA SOLICITUD</p><h2>Crear ticket</h2></div><button type="button" class="close" id="closeModal" aria-label="Cerrar">×</button></div>
+      <label>Título<input name="title" maxlength="120" required placeholder="Ej. No funciona la impresora"></label>
+      <label>Descripción<textarea name="description" rows="3" required placeholder="Describe el problema..."></textarea></label>
+      <div class="form-grid">
+        <label>Solicitante<input name="requester" required placeholder="Nombre y apellido"></label>
+        <label>Categoría<select name="category" required><option value="Hardware">Hardware</option><option value="Software">Software</option><option value="Redes">Redes</option><option value="Accesos">Accesos</option><option value="Otro">Otro</option></select></label>
+      </div>
+      <label>Prioridad<select name="priority"><option>Baja</option><option selected>Media</option><option>Alta</option><option>Crítica</option></select></label>
+      <div class="dialog-actions"><button type="button" class="secondary" id="cancelModal">Cancelar</button><button class="primary" type="submit">Guardar ticket</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="detailDialog">
+    <div class="dialog-head"><div><p class="eyebrow">DETALLE DE SOLICITUD</p><h2 id="detailTitle">Ticket</h2></div><button type="button" class="close" id="closeDetail" aria-label="Cerrar">×</button></div>
+    <div id="detailContent"></div>
+    <div class="dialog-actions"><button class="secondary" id="dismissDetail">Cerrar</button></div>
+  </dialog>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
